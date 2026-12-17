@@ -18,9 +18,7 @@ import delivery
         (0.5, 1, "1", "n", 570),
     ],
 )
-def test_delivery_price(
-    monkeypatch, tmp_path, weight, distance, kind, vip, expected
-):
+def test_delivery_price(monkeypatch, tmp_path, weight, distance, kind, vip, expected):
     monkeypatch.chdir(tmp_path)
     answers = iter(["Alex", str(weight), str(distance), kind, vip])
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
